@@ -1,0 +1,73 @@
+﻿<odoo>
+    <record id="view_patient_list" model="ir.ui.view">
+        <field name="name">simrs.patient.list</field>
+        <field name="model">simrs.patient</field>
+        <field name="arch" type="xml">
+            <list class="simrs_list" decoration-muted="not active">
+                <field name="medical_record_number" string="Nomor RM"/>
+                <field name="name" string="Nama Pasien"/>
+                <field name="nik" optional="show"/>
+                <field name="gender"/>
+                <field name="phone" widget="phone"/>
+                <field name="patient_status" widget="badge" decoration-success="active" decoration-muted="not active"/>
+                <field name="birth_date" optional="hide"/>
+                <field name="blood_type" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">simrs.patient.form</field>
+        <field name="model">simrs.patient</field>
+        <field name="arch" type="xml">
+            <form class="simrs_form">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_visit_history" type="object" class="oe_stat_button" icon="fa-history"
+                                groups="simrs_rawat_jalan.group_simrs_loket,simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager"
+                                invisible="not id">
+                            <field name="registration_count" widget="statinfo" string="Riwayat Kunjungan"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-secondary" invisible="active"/>
+                    <div class="simrs_record_header">
+                        <div class="simrs_eyebrow">Rekam pasien</div>
+                        <div class="oe_title">
+                            <label for="name" class="visually-hidden"/>
+                            <h1><field name="name" placeholder="Nama lengkap pasien"/></h1>
+                        </div>
+                        <div class="simrs_header_meta">
+                            <field name="medical_record_number" class="simrs_record_number"/>
+                            <field name="patient_status" widget="badge" decoration-success="active" decoration-muted="not active"/>
+                        </div>
+                    </div>
+                    <group class="simrs_clinical_section" string="Identitas Pasien">
+                        <group><field name="nik" placeholder="16 digit, opsional"/><field name="birth_date"/></group>
+                        <group><field name="gender"/><field name="blood_type"/></group>
+                    </group>
+                    <group class="simrs_clinical_section" string="Informasi Kontak">
+                        <group><field name="phone" widget="phone" placeholder="Nomor yang dapat dihubungi"/></group>
+                        <group><field name="address" placeholder="Alamat tempat tinggal"/></group>
+                    </group>
+                    <field name="active" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_patient_search" model="ir.ui.view">
+        <field name="name">simrs.patient.search</field>
+        <field name="model">simrs.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="medical_record_number"/><field name="nik"/>
+                <filter name="active" string="Aktif" domain="[('active','=',True)]"/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_patient" model="ir.actions.act_window">
+        <field name="name">Pasien</field><field name="res_model">simrs.patient</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Mulai dengan mendaftarkan pasien</p><p>Nomor rekam medis dibuat otomatis. Cari pasien melalui nama, nomor RM, atau NIK.</p></field>
+    </record>
+</odoo>

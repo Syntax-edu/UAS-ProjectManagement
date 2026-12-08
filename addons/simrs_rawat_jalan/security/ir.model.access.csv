@@ -1,0 +1,23 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_simrs_patient_user,Pasien manager,model_simrs_patient,group_simrs_manager,1,1,1,1
+access_simrs_doctor_user,Dokter manager,model_simrs_doctor,group_simrs_manager,1,1,1,1
+access_simrs_registration_user,Registrasi manager,model_simrs_registration,group_simrs_manager,1,1,1,1
+access_simrs_examination_user,Pemeriksaan manager,model_simrs_examination,group_simrs_manager,1,1,1,1
+access_simrs_prescription_user,Resep manager,model_simrs_prescription,group_simrs_manager,1,1,1,1
+access_simrs_prescription_line_user,Detail resep manager,model_simrs_prescription_line,group_simrs_manager,1,1,1,1
+access_patient_loket,Pasien loket,model_simrs_patient,group_simrs_loket,1,1,1,0
+access_doctor_loket,Dokter loket,model_simrs_doctor,group_simrs_loket,1,0,0,0
+access_registration_loket,Registrasi loket,model_simrs_registration,group_simrs_loket,1,1,1,0
+access_examination_loket,Pemeriksaan loket,model_simrs_examination,group_simrs_loket,1,0,0,0
+access_prescription_loket,Resep loket,model_simrs_prescription,group_simrs_loket,1,0,0,0
+access_line_loket,Detail resep loket,model_simrs_prescription_line,group_simrs_loket,1,0,0,0
+access_patient_doctor,Pasien dokter,model_simrs_patient,group_simrs_doctor,1,0,0,0
+access_doctor_doctor,Dokter dokter,model_simrs_doctor,group_simrs_doctor,1,0,0,0
+access_registration_doctor,Registrasi dokter,model_simrs_registration,group_simrs_doctor,1,0,0,0
+access_examination_doctor,Pemeriksaan dokter,model_simrs_examination,group_simrs_doctor,1,1,1,0
+access_prescription_doctor,Resep dokter,model_simrs_prescription,group_simrs_doctor,1,1,1,0
+access_line_doctor,Detail resep dokter,model_simrs_prescription_line,group_simrs_doctor,1,1,1,1
+access_patient_pharmacy,Pasien farmasi,model_simrs_patient,group_simrs_pharmacy,1,0,0,0
+access_doctor_pharmacy,Dokter farmasi,model_simrs_doctor,group_simrs_pharmacy,1,0,0,0
+access_prescription_pharmacy,Resep farmasi,model_simrs_prescription,group_simrs_pharmacy,1,0,0,0
+access_line_pharmacy,Detail resep farmasi,model_simrs_prescription_line,group_simrs_pharmacy,1,0,0,0

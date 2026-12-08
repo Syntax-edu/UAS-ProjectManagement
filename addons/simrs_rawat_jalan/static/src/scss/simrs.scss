@@ -1,0 +1,94 @@
+// Modern Clinical Odoo. All selectors are scoped to this addon's view classes.
+.simrs_form {
+    --simrs-ink: #193c43;
+    --simrs-muted: #60747a;
+    --simrs-accent: #176b70;
+    --simrs-line: #dde7e9;
+
+    .simrs_record_header {
+        padding: 0.5rem 0 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--simrs-line);
+        .oe_title { max-width: 100%; }
+        h1 { color: var(--simrs-ink); font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.3; }
+    }
+    .simrs_eyebrow {
+        color: var(--simrs-accent);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+    }
+    .simrs_header_meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        > .o_field_widget { width: auto; margin-bottom: 0; }
+    }
+    .simrs_record_number { color: var(--simrs-muted); font-variant-numeric: tabular-nums; }
+    .simrs_subtitle { color: var(--simrs-muted); margin: 0.5rem 0 0.75rem; font-size: 0.875rem; }
+    .simrs_clinical_section {
+        margin-bottom: 1.75rem;
+        .o_horizontal_separator { color: var(--simrs-ink); font-weight: 600; }
+    }
+    .simrs_patient_summary {
+        padding: 1.25rem 1.5rem 0.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--simrs-line);
+        border-left: 3px solid var(--simrs-accent);
+        border-radius: 0.5rem;
+        background: #f5f9f9;
+        .o_horizontal_separator { color: var(--simrs-ink); }
+    }
+    .simrs_clinical_text {
+        width: 100%;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+        textarea { min-height: 7rem; line-height: 1.75; }
+        &.o_readonly_modifier { min-height: 3rem; padding: 0.5rem 0; }
+    }
+    .simrs_notice {
+        padding: 0.9rem 1rem;
+        margin-bottom: 1.5rem;
+        border-radius: 0.4rem;
+        border: 1px solid var(--simrs-line);
+        line-height: 1.6;
+    }
+    .simrs_final_badge { background: #edf6f0; color: #285b3b; border-color: #cee3d6; }
+    .simrs_notice_muted { background: #f3f5f6; color: #526369; }
+    .o-mail-Form-chatter { margin-top: 1rem; border-top: 1px solid var(--simrs-line); }
+    @media (max-width: 767px) {
+        .simrs_record_header { padding-bottom: 1rem; margin-bottom: 1rem; }
+        .simrs_patient_summary { padding: 1rem 1rem 0.25rem; }
+        .simrs_notice span { display: block; margin-left: 0 !important; }
+    }
+}
+
+.simrs_list {
+    .o_data_cell[name="diagnosis"], .o_data_cell[name="complaint"] {
+        max-width: 28rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .o_data_cell[name="medical_record_number"], .o_data_cell[name="name"] {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.simrs_registration_kanban {
+    .simrs_registration_card { line-height: 1.5; padding: 0.25rem; }
+    .simrs_card_top { display: flex; align-items: start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .simrs_card_number { font-size: 0.75rem; color: #60747a; font-variant-numeric: tabular-nums; }
+    .simrs_card_patient { display: block; font-size: 1rem; font-weight: 600; color: #193c43; }
+    .simrs_card_meta { display: block; font-size: 0.75rem; color: #60747a; margin-top: 0.15rem; }
+    .simrs_card_details { color: #526369; font-size: 0.8125rem; margin: 0.75rem 0; }
+    .simrs_card_complaint {
+        color: #60747a; font-size: 0.8125rem; padding-top: 0.6rem; border-top: 1px solid #e6edef;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden; overflow-wrap: anywhere;
+    }
+}

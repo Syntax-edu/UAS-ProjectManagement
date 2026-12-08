@@ -1,0 +1,14 @@
+<odoo noupdate="1">
+    <record id="sequence_patient" model="ir.sequence">
+        <field name="name">Nomor Rekam Medis</field><field name="code">simrs.patient</field>
+        <field name="prefix">RM/</field><field name="padding">6</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_registration" model="ir.sequence">
+        <field name="name">Registrasi Rawat Jalan</field><field name="code">simrs.registration</field>
+        <field name="prefix">RJ/%(year)s/</field><field name="padding">6</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_prescription" model="ir.sequence">
+        <field name="name">Resep Digital</field><field name="code">simrs.prescription</field>
+        <field name="prefix">RSP/%(year)s/</field><field name="padding">6</field><field name="company_id" eval="False"/>
+    </record>
+</odoo>

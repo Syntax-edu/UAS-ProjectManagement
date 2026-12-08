@@ -1,0 +1,105 @@
+﻿<odoo>
+    <record id="view_examination_list" model="ir.ui.view">
+        <field name="name">simrs.examination.list</field><field name="model">simrs.examination</field>
+        <field name="arch" type="xml">
+            <list class="simrs_list">
+                <field name="patient_id"/><field name="doctor_id"/><field name="examination_date"/>
+                <field name="diagnosis" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                <field name="registration_id" optional="hide"/><field name="medical_record_number" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_examination_form" model="ir.ui.view">
+        <field name="name">simrs.examination.form</field><field name="model">simrs.examination</field>
+        <field name="arch" type="xml">
+            <form class="simrs_form simrs_examination_form">
+                <header>
+                    <button name="action_finish" type="object" string="Selesaikan Pemeriksaan" class="oe_highlight"
+                            groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager"
+                            invisible="state != 'in_progress'" confirm="Selesaikan pemeriksaan? Catatan klinis akan terkunci."/>
+                    <field name="state" widget="statusbar" statusbar_visible="in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_prescription" type="object" class="oe_stat_button" icon="fa-medkit"
+                                invisible="not id" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager">
+                            <field name="prescription_count" widget="statinfo" string="Resep Digital"/>
+                        </button>
+                    </div>
+                    <div class="simrs_record_header">
+                        <div class="simrs_eyebrow">Pemeriksaan rawat jalan</div>
+                        <div class="oe_title"><h1><field name="patient_id" readonly="1" options="{'no_open': True}"/></h1></div>
+                        <div class="simrs_header_meta">
+                            <field name="medical_record_number" class="simrs_record_number"/>
+                            <field name="state" widget="badge" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                        </div>
+                    </div>
+                    <div class="simrs_notice simrs_final_badge" invisible="state != 'done'">
+                        <i class="fa fa-lock me-2" title="Data terkunci" aria-hidden="true"/><strong>SELESAI / FINAL</strong>
+                        <span class="ms-2">Catatan pemeriksaan telah dikunci.</span>
+                    </div>
+                    <div class="simrs_patient_summary">
+                        <group string="Ringkasan Pasien">
+                            <group><field name="patient_gender"/><field name="patient_birth_date"/>
+                                <field name="registration_id" readonly="id" domain="[('state','=','registered')]" options="{'no_create': True}"/>
+                            </group>
+                            <group><field name="doctor_id"/><field name="doctor_specialization"/>
+                                <field name="examination_date" readonly="state == 'done'"/>
+                            </group>
+                        </group>
+                    </div>
+                    <div class="simrs_clinical_section simrs_complaint">
+                        <separator string="Keluhan Pasien"/>
+                        <field name="complaint" nolabel="1" readonly="1" class="simrs_clinical_text"/>
+                    </div>
+                    <div class="simrs_clinical_section" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager">
+                        <separator string="Hasil Pemeriksaan"/>
+                        <group>
+                            <group><label for="diagnosis"/><field name="diagnosis" nolabel="1" colspan="2" class="simrs_clinical_text"
+                                placeholder="Tuliskan diagnosis berdasarkan pemeriksaan..." readonly="state == 'done'"/></group>
+                            <group><label for="treatment"/><field name="treatment" nolabel="1" colspan="2" class="simrs_clinical_text"
+                                placeholder="Tindakan atau terapi yang diberikan..." readonly="state == 'done'"/></group>
+                        </group>
+                        <label for="notes"/>
+                        <field name="notes" nolabel="1" class="simrs_clinical_text"
+                               placeholder="Temuan pemeriksaan, saran, dan rencana tindak lanjut..." readonly="state == 'done'"/>
+                    </div>
+                    <div class="simrs_clinical_section" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager">
+                        <separator string="Resep Digital"/>
+                        <field name="prescription_ids" nolabel="1" readonly="1">
+                            <list class="simrs_list" create="false" delete="false">
+                                <field name="name"/><field name="prescription_date"/>
+                                <field name="state" widget="badge" decoration-muted="state == 'draft'" decoration-success="state == 'finalized'"/>
+                            </list>
+                        </field>
+                    </div>
+                    <separator string="Riwayat Aktivitas" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager"/>
+                    <chatter groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_examination_search" model="ir.ui.view">
+        <field name="name">simrs.examination.search</field><field name="model">simrs.examination</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id"/><field name="medical_record_number"/><field name="registration_id"/><field name="doctor_id"/>
+                <filter name="today" string="Hari Ini" domain="[('examination_date','&gt;=','now =0H'),('examination_date','&lt;','now =0H +1d')]"/>
+                <separator/>
+                <filter name="progress" string="Dalam Pemeriksaan" domain="[('state','=','in_progress')]"/>
+                <filter name="done" string="Selesai" domain="[('state','=','done')]"/>
+                <separator/>
+                <filter name="by_doctor" string="Dokter" context="{'group_by':'doctor_id'}"/>
+                <filter name="by_date" string="Tanggal Pemeriksaan" context="{'group_by':'examination_date:day'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_examination" model="ir.actions.act_window">
+        <field name="name">Pemeriksaan</field><field name="res_model">simrs.examination</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada pemeriksaan yang dapat ditampilkan</p><p>Pemeriksaan dimulai dari registrasi Terdaftar dan mengikuti dokter yang bertugas.</p></field>
+    </record>
+</odoo>
+
+

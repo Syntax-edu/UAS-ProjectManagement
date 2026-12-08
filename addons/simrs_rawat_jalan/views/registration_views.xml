@@ -1,0 +1,125 @@
+﻿<odoo>
+    <record id="view_registration_list" model="ir.ui.view">
+        <field name="name">simrs.registration.list</field>
+        <field name="model">simrs.registration</field>
+        <field name="arch" type="xml">
+            <list class="simrs_list" decoration-muted="state == 'cancelled'">
+                <field name="name"/><field name="visit_date"/><field name="patient_id"/>
+                <field name="medical_record_number" optional="hide"/>
+                <field name="doctor_id"/><field name="doctor_specialization" optional="hide"/>
+                <field name="state" widget="badge" decoration-muted="state in ('draft','cancelled')"
+                       decoration-info="state == 'registered'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                <field name="complaint" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_registration_form" model="ir.ui.view">
+        <field name="name">simrs.registration.form</field>
+        <field name="model">simrs.registration</field>
+        <field name="arch" type="xml">
+            <form class="simrs_form">
+                <header>
+                    <button name="action_register" type="object" string="Daftarkan" class="oe_highlight"
+                            groups="simrs_rawat_jalan.group_simrs_loket,simrs_rawat_jalan.group_simrs_manager" invisible="state != 'draft'"/>
+                    <button name="action_examine" type="object" string="Buka Pemeriksaan" class="oe_highlight"
+                            groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager" invisible="state not in ('registered','in_progress','done')"/>
+                    <button name="action_cancel" type="object" string="Batalkan"
+                            groups="simrs_rawat_jalan.group_simrs_loket,simrs_rawat_jalan.group_simrs_manager"
+                            invisible="state not in ('draft','registered')" confirm="Batalkan registrasi ini?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered,in_progress,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_examination" type="object" class="oe_stat_button" icon="fa-stethoscope"
+                                groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager"
+                                invisible="not id or examination_count == 0">
+                            <field name="examination_count" widget="statinfo" string="Pemeriksaan"/>
+                        </button>
+                    </div>
+                    <div class="simrs_record_header">
+                        <div class="simrs_eyebrow">Pelayanan rawat jalan</div>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <p class="simrs_subtitle">Identitas kunjungan, dokter tujuan, dan keluhan pasien.</p>
+                    </div>
+                    <div class="simrs_notice simrs_notice_muted" invisible="state != 'cancelled'">
+                        <i class="fa fa-ban me-2" title="Dibatalkan" aria-hidden="true"/>Registrasi dibatalkan.
+                    </div>
+                    <group>
+                        <group class="simrs_clinical_section" string="Informasi Pasien">
+                            <field name="patient_id" readonly="state in ('in_progress','done','cancelled')" options="{'no_quick_create': True}"/>
+                            <field name="medical_record_number"/>
+                            <field name="visit_date" readonly="state in ('in_progress','done','cancelled')"/>
+                        </group>
+                        <group class="simrs_clinical_section" string="Informasi Pelayanan">
+                            <field name="doctor_id" readonly="state in ('in_progress','done','cancelled')" options="{'no_create': True}"/>
+                            <field name="doctor_specialization"/>
+                        </group>
+                    </group>
+                    <div class="simrs_clinical_section">
+                        <separator string="Keluhan Pasien"/>
+                        <field name="complaint" nolabel="1" class="simrs_clinical_text"
+                               placeholder="Tuliskan keluhan utama dan sejak kapan dirasakan..."
+                               readonly="state in ('in_progress','done','cancelled')"/>
+                    </div>
+                    <separator string="Riwayat Aktivitas"/>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_registration_kanban" model="ir.ui.view">
+        <field name="name">simrs.registration.kanban</field>
+        <field name="model">simrs.registration</field>
+        <field name="arch" type="xml">
+            <kanban class="simrs_registration_kanban" default_group_by="state" records_draggable="false"
+                    group_create="false" group_edit="false" group_delete="false" quick_create="false">
+                <field name="name"/><field name="patient_id"/><field name="medical_record_number"/>
+                <field name="doctor_id"/><field name="visit_date"/><field name="state"/><field name="complaint"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="simrs_registration_card">
+                            <div class="simrs_card_top"><field name="name" class="simrs_card_number"/>
+                                <field name="state" widget="badge" decoration-muted="state in ('draft','cancelled')"
+                                       decoration-info="state == 'registered'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                            </div>
+                            <field name="patient_id" class="simrs_card_patient"/>
+                            <field name="medical_record_number" class="simrs_card_meta"/>
+                            <div class="simrs_card_details">
+                                <div><i class="fa fa-user-md me-2" title="Dokter" aria-hidden="true"/><field name="doctor_id"/></div>
+                                <div><i class="fa fa-calendar-o me-2" title="Tanggal Kunjungan" aria-hidden="true"/><field name="visit_date"/></div>
+                            </div>
+                            <div class="simrs_card_complaint"><field name="complaint"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_registration_search" model="ir.ui.view">
+        <field name="name">simrs.registration.search</field>
+        <field name="model">simrs.registration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="patient_id"/><field name="medical_record_number"/><field name="doctor_id"/>
+                <filter name="today" string="Hari Ini" domain="[('visit_date','&gt;=','now =0H'),('visit_date','&lt;','now =0H +1d')]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="waiting" string="Terdaftar" domain="[('state','=','registered')]"/>
+                <filter name="progress" string="Dalam Pemeriksaan" domain="[('state','=','in_progress')]"/>
+                <filter name="done" string="Selesai" domain="[('state','=','done')]"/>
+                <filter name="cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+                <separator/>
+                <filter name="by_doctor" string="Dokter" context="{'group_by':'doctor_id'}"/>
+                <filter name="by_state" string="Status" context="{'group_by':'state'}"/>
+                <filter name="by_date" string="Tanggal Kunjungan" context="{'group_by':'visit_date:day'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_registration" model="ir.actions.act_window">
+        <field name="name">Registrasi Rawat Jalan</field><field name="res_model">simrs.registration</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Kelola kunjungan rawat jalan</p><p>Gunakan filter status atau tampilan Kanban untuk menelusuri pelayanan. Perubahan status dilakukan melalui tombol pada form.</p></field>
+    </record>
+</odoo>
+
+

@@ -1,0 +1,10 @@
+<odoo>
+  <menuitem id="menu_simrs_root" name="SIMRS Rawat Jalan" sequence="10" groups="simrs_rawat_jalan.group_simrs_user" web_icon="simrs_rawat_jalan,static/description/icon.png" />
+  <menuitem id="menu_service" name="Pelayanan" parent="menu_simrs_root" sequence="10" />
+  <menuitem id="menu_registration" name="Registrasi Rawat Jalan" parent="menu_service" action="action_registration" sequence="10" groups="simrs_rawat_jalan.group_simrs_loket,simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager" />
+  <menuitem id="menu_examination" name="Pemeriksaan" parent="menu_service" action="action_examination" sequence="20" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_manager" />
+  <menuitem id="menu_prescription" name="Resep Digital" parent="menu_service" action="action_prescription" sequence="30" groups="simrs_rawat_jalan.group_simrs_doctor,simrs_rawat_jalan.group_simrs_pharmacy,simrs_rawat_jalan.group_simrs_manager" />
+  <menuitem id="menu_master" name="Master Data" parent="menu_simrs_root" sequence="20" />
+  <menuitem id="menu_patient" name="Pasien" parent="menu_master" action="action_patient" sequence="10" groups="simrs_rawat_jalan.group_simrs_loket,simrs_rawat_jalan.group_simrs_manager" />
+  <menuitem id="menu_doctor" name="Dokter" parent="menu_master" action="action_doctor" sequence="20" groups="simrs_rawat_jalan.group_simrs_manager" />
+</odoo>

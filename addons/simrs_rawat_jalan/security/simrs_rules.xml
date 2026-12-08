@@ -1,0 +1,171 @@
+<odoo>
+    <record id="rule_manager_patient" model="ir.rule">
+        <field name="name">rule manager patient</field>
+        <field name="model_id" ref="model_simrs_patient"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_manager_doctor" model="ir.rule">
+        <field name="name">rule manager doctor</field>
+        <field name="model_id" ref="model_simrs_doctor"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_manager_registration" model="ir.rule">
+        <field name="name">rule manager registration</field>
+        <field name="model_id" ref="model_simrs_registration"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_manager_examination" model="ir.rule">
+        <field name="name">rule manager examination</field>
+        <field name="model_id" ref="model_simrs_examination"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_manager_prescription" model="ir.rule">
+        <field name="name">rule manager prescription</field>
+        <field name="model_id" ref="model_simrs_prescription"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_manager_prescription_line" model="ir.rule">
+        <field name="name">rule manager prescription line</field>
+        <field name="model_id" ref="model_simrs_prescription_line"/>
+        <field name="groups" eval="[(4, ref('group_simrs_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_loket_patient" model="ir.rule">
+        <field name="name">rule loket patient</field>
+        <field name="model_id" ref="model_simrs_patient"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_loket_doctor" model="ir.rule">
+        <field name="name">rule loket doctor</field>
+        <field name="model_id" ref="model_simrs_doctor"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_loket_registration" model="ir.rule">
+        <field name="name">rule loket registration</field>
+        <field name="model_id" ref="model_simrs_registration"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_loket_examination" model="ir.rule">
+        <field name="name">rule loket examination</field>
+        <field name="model_id" ref="model_simrs_examination"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_loket_prescription" model="ir.rule">
+        <field name="name">rule loket prescription</field>
+        <field name="model_id" ref="model_simrs_prescription"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[('state', '=', 'finalized')]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_loket_prescription_line" model="ir.rule">
+        <field name="name">rule loket prescription line</field>
+        <field name="model_id" ref="model_simrs_prescription_line"/>
+        <field name="groups" eval="[(4, ref('group_simrs_loket'))]"/>
+        <field name="domain_force">[('prescription_id.state', '=', 'finalized')]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_doctor_patient" model="ir.rule">
+        <field name="name">rule doctor patient</field>
+        <field name="model_id" ref="model_simrs_patient"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[('registration_ids.doctor_id.user_id', '=', user.id)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_doctor_master" model="ir.rule">
+        <field name="name">rule doctor master</field>
+        <field name="model_id" ref="model_simrs_doctor"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_doctor_registration" model="ir.rule">
+        <field name="name">rule doctor registration</field>
+        <field name="model_id" ref="model_simrs_registration"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[('doctor_id.user_id', '=', user.id), ('doctor_id.active', '=', True)]</field>
+    </record>
+    <record id="rule_doctor_examination" model="ir.rule">
+        <field name="name">rule doctor examination</field>
+        <field name="model_id" ref="model_simrs_examination"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[('doctor_id.user_id', '=', user.id), ('doctor_id.active', '=', True)]</field>
+    </record>
+    <record id="rule_doctor_prescription" model="ir.rule">
+        <field name="name">rule doctor prescription</field>
+        <field name="model_id" ref="model_simrs_prescription"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[('doctor_id.user_id', '=', user.id), ('doctor_id.active', '=', True)]</field>
+    </record>
+    <record id="rule_doctor_line" model="ir.rule">
+        <field name="name">rule doctor line</field>
+        <field name="model_id" ref="model_simrs_prescription_line"/>
+        <field name="groups" eval="[(4, ref('group_simrs_doctor'))]"/>
+        <field name="domain_force">[('prescription_id.doctor_id.user_id', '=', user.id), ('prescription_id.doctor_id.active', '=', True)]</field>
+    </record>
+    <record id="rule_pharmacy_patient" model="ir.rule">
+        <field name="name">rule pharmacy patient</field>
+        <field name="model_id" ref="model_simrs_patient"/>
+        <field name="groups" eval="[(4, ref('group_simrs_pharmacy'))]"/>
+        <field name="domain_force">[('registration_ids.examination_ids.prescription_ids.state', '=', 'finalized')]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_pharmacy_doctor" model="ir.rule">
+        <field name="name">rule pharmacy doctor</field>
+        <field name="model_id" ref="model_simrs_doctor"/>
+        <field name="groups" eval="[(4, ref('group_simrs_pharmacy'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_pharmacy_prescription" model="ir.rule">
+        <field name="name">rule pharmacy prescription</field>
+        <field name="model_id" ref="model_simrs_prescription"/>
+        <field name="groups" eval="[(4, ref('group_simrs_pharmacy'))]"/>
+        <field name="domain_force">[('state', '=', 'finalized')]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_pharmacy_line" model="ir.rule">
+        <field name="name">rule pharmacy line</field>
+        <field name="model_id" ref="model_simrs_prescription_line"/>
+        <field name="groups" eval="[(4, ref('group_simrs_pharmacy'))]"/>
+        <field name="domain_force">[('prescription_id.state', '=', 'finalized')]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>
+
